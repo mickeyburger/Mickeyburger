@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="mk">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>MICKEY BURGER – Arcade</title>
+<style>
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#171329;color:#fff4d4;font-family:system-ui,Arial;touch-action:none}
+#game{position:relative;width:min(100vw,560px);height:100dvh;margin:auto;overflow:hidden;background:linear-gradient(#382744 0 20%,#4b2d39 20% 37%,#201b37 37%);border-inline:5px solid #76506a}
+header{position:absolute;z-index:5;top:0;left:0;right:0;text-align:center;padding:8px 5px 7px;background:#21182f;border-bottom:4px solid #bd8048}
+h1{margin:0;color:#ffdb58;font-size:clamp(25px,7vw,37px);letter-spacing:2px;text-shadow:3px 3px #8c2922}
+#subtitle{font-size:10px;font-weight:900;letter-spacing:.7px}
+#hud{display:flex;justify-content:space-around;margin-top:5px;font-size:14px;font-weight:900}.pill{padding:3px 9px;background:#49334e;border:2px solid #d7a04b;border-radius:10px}
+#counter{position:absolute;top:105px;height:125px;left:0;right:0;background:linear-gradient(#8c5638,#c38b52);border-top:7px solid #e2b66f;border-bottom:9px solid #6b3e2e;display:flex;align-items:center;justify-content:space-around;z-index:2}
+#counter:after{content:"";position:absolute;inset:auto 0 8px;height:4px;background:#e6b976}
+#sign{position:absolute;top:5px;left:50%;transform:translateX(-50%);font-size:12px;font-weight:1000;letter-spacing:2px;color:#ffeb9b;white-space:nowrap}
+#toy{position:relative;width:76px;height:94px;margin-top:20px;filter:drop-shadow(2px 4px 2px #33202b)}
+.ear{position:absolute;top:0;width:31px;height:31px;border-radius:50%;background:#08090c;border:2px solid #292a30}.ear.left{left:3px}.ear.right{right:3px}
+.head{position:absolute;top:17px;left:9px;width:58px;height:48px;border-radius:48% 48% 43% 43%;background:radial-gradient(circle at 35% 25%,#41434a,#08090c 65%);border:2px solid #303138}
+.muzzle{position:absolute;left:14px;bottom:5px;width:30px;height:17px;border-radius:50%;background:#202127}.nose{position:absolute;top:35px;left:34px;width:10px;height:8px;border-radius:50%;background:#08090c}
+.bodytoy{position:absolute;bottom:0;left:26px;width:25px;height:30px;border-radius:10px 10px 8px 8px;background:#08090c;border:2px solid #303138}
+#kitchen{position:absolute;top:230px;left:0;right:0;height:72px;background:#2c233c;border-bottom:5px solid #61405c;display:flex;align-items:center;justify-content:space-around;font-size:34px}
+#chef{font-size:47px;filter:drop-shadow(2px 3px #111)}
+#field{position:absolute;top:302px;bottom:0;left:0;right:0;background:repeating-linear-gradient(90deg,transparent 0 32%,#ffffff08 33%,transparent 34%),linear-gradient(#211c37,#302440)}
+#floorline{position:absolute;bottom:75px;left:0;right:0;border-top:3px dashed #8e6a68}
+#player{position:absolute;z-index:4;bottom:30px;left:50%;transform:translateX(-50%);font-size:57px;filter:drop-shadow(3px 4px #080711);white-space:nowrap}
+.food{position:absolute;z-index:3;font-size:38px;filter:drop-shadow(2px 3px #100d19);user-select:none}
+#toast{position:absolute;z-index:6;top:308px;left:0;right:0;text-align:center;color:#ffe26b;font-weight:1000;font-size:17px;text-shadow:2px 2px #25152e;pointer-events:none}
+#overlay{position:absolute;inset:0;z-index:10;background:#171329ed;display:flex;align-items:center;justify-content:center;padding:18px;text-align:center}
+.card{max-width:420px;background:#382841;border:4px solid #edbd4e;border-radius:22px;padding:20px;box-shadow:0 8px #713b31}
+.card h2{margin:0;color:#ffdc59;font-size:29px}.card p{line-height:1.45;font-size:15px}
+button{border:0;border-radius:14px;padding:13px 22px;background:#f1c34b;color:#432015;font-weight:1000;font-size:18px}
+#help{position:absolute;bottom:5px;left:0;right:0;text-align:center;font-size:10px;color:#d8c6df;z-index:2;pointer-events:none}
+</style></head><body><div id="game">
+<header><h1>🍔 MICKEY BURGER 🍟</h1><div id="subtitle">БЕГАЈ ОД РАСИПАНА ХРАНА!</div><div id="hud"><span class="pill">⭐ <b id="score">0</b></span><span class="pill">❤️ <b id="lives">3</b></span><span class="pill">НИВО <b id="level">1</b></span></div></header>
+<div id="counter"><div id="sign">MICKEY BURGER</div><div id="toy"><i class="ear left"></i><i class="ear right"></i><i class="head"></i><i class="muzzle"></i><i class="nose"></i><i class="bodytoy"></i></div><span style="font-size:34px">🍔</span><span style="font-size:34px">🍟</span></div>
+<div id="kitchen"><span>🍳</span><span id="chef">👨‍🍳</span><span>🥘</span><span>🔪</span></div><div id="field"></div><div id="floorline"></div>
+<div id="toast"></div><div id="player">🧍</div><div id="help">ДВИЖИ ГО ЧОВЕКОТ СО ПРСТО ЛЕВО И ДЕСНО</div>
+<div id="overlay"><div class="card"><h2>MICKEY BURGER</h2><div style="font-size:47px">👨‍🍳 🍔 🥪 🍟</div><p>Куварот фрла храна! Движи го човекот со прстот лево и десно.</p><p>Собирај вкусна храна: 🍔 🥪 🥩 🍟<br>Избегнувај расипана: 🤢 🥀 🦠 🗑️</p><p>Ако изедеш расипана храна и ги изгубиш трите животи, играта завршува и ќе ти ги покаже поените.</p><button id="start">ЗАПОЧНИ ИГРА</button></div></div>
+</div>
+<script>
+const $=id=>document.getElementById(id);let score=0,lives=3,level=1,x=50,items=[],running=false,last=0,spawn=0,speed=3,raf=0;
+const good=['🍔','🥪','🥩','🍟'],bad=['🤢','🥀','🦠','🗑️'];
+function moveTo(clientX){let r=$('game').getBoundingClientRect();x=Math.max(7,Math.min(93,(clientX-r.left)/r.width*100));$('player').style.left=x+'%'}
+$('game').addEventListener('pointerdown',e=>{if(running&&!e.target.closest('button'))moveTo(e.clientX)});
+$('game').addEventListener('pointermove',e=>{if(running&&(e.pointerType==='touch'||e.buttons))moveTo(e.clientX)});
+function hud(){$('score').textContent=score;$('lives').textContent=lives;$('level').textContent=level}
+function spawnFood(){let isBad=Math.random()<.36,el=document.createElement('div');el.className='food';el.textContent=isBad?bad[Math.floor(Math.random()*bad.length)]:good[Math.floor(Math.random()*good.length)];let px=8+Math.random()*84;el.style.left=px+'%';el.style.top='0px';$('field').appendChild(el);items.push({el,x:px,y:0,bad:isBad,hit:false})}
+function gameOver(){running=false;cancelAnimationFrame(raf);$('overlay').style.display='flex';$('overlay').innerHTML=`<div class="card"><h2>ИГРАТА ЗАВРШИ!</h2><div style="font-size:48px">🧍💥</div><p>Ти изеде расипана храна или ги потроши животите.</p><p>ТВОИ ПОЕНИ: <b style="font-size:26px;color:#ffdc59">${score}</b><br>ПОМНАТО НИВО: <b>${level}</b></p><button id="again">ИГРАЈ ПОВТОРНО</button></div>`;$('again').onclick=start}
+function tick(t){if(!running)return;let dt=Math.min(35,t-last||16);last=t;spawn+=dt;if(spawn>Math.max(390,980-level*55)){spawn=0;spawnFood()}
+let pr=$('player').getBoundingClientRect(),gr=$('game').getBoundingClientRect();
+for(let i=items.length-1;i>=0;i--){let o=items[i];o.y+=speed*dt/16;o.el.style.top=o.y+'px';let r=o.el.getBoundingClientRect();if(!o.hit&&r.bottom>pr.top+8&&r.top<pr.bottom-5&&Math.abs((o.x/100*gr.width)-(x/100*gr.width))<38){o.hit=true;if(o.bad){lives--; $('toast').textContent='🤢 РАСИПАНА ХРАНА! -1 ЖИВОТ';}else{score+=10;$('toast').textContent='ВКУСНО! +10 ПОЕНИ';}hud();setTimeout(()=>$('toast').textContent='',650);if(score>=level*100){level++;speed+=.35;}if(lives<=0){gameOver();return}}
+if(o.y>gr.height-300){o.el.remove();items.splice(i,1)}}
+raf=requestAnimationFrame(tick)}
+function start(){items.forEach(o=>o.el.remove());items=[];score=0;lives=3;level=1;x=50;speed=3;spawn=0;last=0;hud();moveTo($('game').getBoundingClientRect().left+$('game').getBoundingClientRect().width/2);$('overlay').style.display='none';$('toast').textContent='СРЕЌНО!';running=true;raf=requestAnimationFrame(tick)}
+$('start').onclick=start;
+</script></div></body></html>
